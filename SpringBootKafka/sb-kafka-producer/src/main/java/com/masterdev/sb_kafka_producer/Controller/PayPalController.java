@@ -1,0 +1,27 @@
+package com.masterdev.sb_kafka_producer.Controller;
+
+
+import com.masterdev.sb_kafka_producer.Service.PagamentoService;
+import com.masterdev.sb_kafka_producer.Service.PayPalService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/paypal")
+public class PayPalController {
+
+    private final PayPalService payPalService;
+
+    public PayPalController(PayPalService payPalService) {
+        this.payPalService = payPalService;
+    }
+
+    @PostMapping("/orders")
+    public Map<?,?> createOrder(@RequestBody Map<String , Object> payload){
+        return payPalService.createOrder(payload);
+    }
+}

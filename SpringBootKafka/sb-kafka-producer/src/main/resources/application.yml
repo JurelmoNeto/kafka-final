@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+# … configurações PayPal …
+paypal:
+  mode: sandbox
+  # mode: live      # para ambiente live
+  client-id: AVvQzYL82uBjZh5HLChecKmFSieBkT7kfdzcX3QYI0S9N14umvhF3ItnywWcO1mG-YtLszLwfBwTq2GA
+  client-secret: EN8vE0d6Pe0DSUIn2jNApxUL3gsHUwZTUKTpHbK5U77Sh3QFULUI4fQzxn_AhmrBR14x3vp1mFf_2HHV
+  api-base-url: https://api-m.sandbox.paypal.com  # para sandbox (conta Personal)
+  # api-base-url: https://api-m.paypal.com         # para ambiente live (precisa de conta Business)
+
+# … configurações Spring Kafka …
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    admin:
+      auto-create: true
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+# … configurações de Tópicos …
+topicos:
+  pagamento:
+    request:
+      topic: pagamento-topic
+
